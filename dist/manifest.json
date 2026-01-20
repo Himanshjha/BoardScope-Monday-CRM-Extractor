@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "BoardScope – Monday CRM Extractor",
+  "description": "Extract Contacts, Deals, Leads and Activities from Monday.com CRM boards",
+  "version": "1.0.0",
+
+  "action": {
+    "default_title": "BoardScope CRM Extractor",
+    "default_popup": "index.html"
+  },
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://*.monday.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://*.monday.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
